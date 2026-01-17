@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Geraldine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    min-height:100vh;
+    background:radial-gradient(circle at top, #3b0a45, #120015);
+    font-family:'Poppins', sans-serif;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* ===== CORAZONES FONDO ===== */
+.corazones{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+.corazones span{
+    position:absolute;
+    font-size:20px;
+    color:rgba(255,255,255,0.15);
+    animation:flotar 18s linear infinite;
+}
+@keyframes flotar{
+    from{transform:translateY(110vh)}
+    to{transform:translateY(-10vh)}
+}
+
+/* ===== LLUVIA ===== */
+.lluvia span{
+    position:fixed;
+    top:-20px;
+    font-size:22px;
+    color:white;
+    animation:caer 2.8s linear forwards;
+    pointer-events:none;
+    z-index:999;
+}
+@keyframes caer{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ===== CONTENEDOR ===== */
+.contenedor{
+    max-width:1200px;
+    margin:auto;
+    padding:25px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+/* ===== BLOQUES ===== */
+.bloque{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border-radius:22px;
+    padding:25px;
+}
+
+/* ===== TITULOS ===== */
+h1{
+    font-family:'Parisienne', cursive;
+    font-size:52px;
+    text-align:center;
+    color:#ffb3e6;
+}
+h2{
+    text-align:center;
+    font-weight:300;
+    margin-bottom:15px;
+    color:#ffd6ec;
+}
+
+/* ===== AUDIO ===== */
+audio{width:100%;margin-bottom:15px}
+
+/* ===== LETRA ===== */
+.letra{max-height:320px;overflow-y:auto}
+.linea{
+    font-size:18px;
+    opacity:.4;
+    line-height:1.8;
+    transition:.4s;
+}
+.linea.activa{
+    opacity:1;
+    font-size:20px;
+    color:#ffb3e6;
+    text-shadow:0 0 10px rgba(255,182,193,.8);
+}
+
+/* ===== LIBRO ===== */
+.libro{
+    perspective:1200px;
+    width:100%;
+    max-width:380px;
+    margin:auto;
+    height:480px;
+}
+.pagina{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:20px;
+    overflow:hidden;
+    transform-origin:left;
+    transform:rotateY(180deg);
+    transition:1.2s ease;
+    box-shadow:0 0 30px rgba(255,105,180,.6);
+}
+.pagina img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.pagina.activa{
+    transform:rotateY(0deg);
+    z-index:2;
+}
+
+/* ===== MENSAJE FINAL ===== */
+.final{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:1.5s;
+    z-index:1000;
+}
+.final.mostrar{
+    opacity:1;
+    pointer-events:auto;
+}
+.final div{
+    font-family:'Parisienne', cursive;
+    font-size:48px;
+    color:#ffb3e6;
+    padding:20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .contenedor{grid-template-columns:1fr}
+    h1{font-size:44px}
+    .final div{font-size:36px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="corazones">
+    <span style="left:10%">🤍</span>
+    <span style="left:30%">🤍</span>
+    <span style="left:50%">🤍</span>
+    <span style="left:70%">🤍</span>
+    <span style="left:90%">🤍</span>
+</div>
+
+<div class="contenedor">
+
+<!-- LETRA -->
+<div class="bloque">
+<h1>Geraldine</h1>
+<h2>Esta canción late por ti 💖</h2>
+
+<audio id="audio" controls>
+    <source src="paratigeral.mp3">
+</audio>
+
+<div class="letra">
+<div class="linea" data-time="0">Sabes, aún recuerdo esa vez que te vi</div>
+<div class="linea" data-time="14">Eres ese reflejo que quiero mirar</div>
+<div class="linea" data-time="30">No hay más tiempo que perder</div>
+<div class="linea" data-time="46">Mi ser te anhela, nunca te olvida</div>
+<div class="linea" data-time="64">Yo ya no aguanto más esta espera</div>
+<div class="linea" data-time="78">Quiero un pedacito de tu cuerpo en mis sueños</div>
+<div class="linea" data-time="104">Tengo dos mil razones para hablarte de amores</div>
+<div class="linea" data-time="130">Vente, que me muero por tenerte</div>
+<div class="linea" data-time="144">Todo lo que siento por ti</div>
+</div>
+</div>
+
+<!-- LIBRO -->
+<div class="bloque">
+<h2>LA MÁS HERMOSA DEL MUNDO ENTERO 💖</h2>
+
+<div class="libro">
+    <div class="pagina activa"><img src="posible.jpg"></div>
+    <div class="pagina"><img src="p2.jpg"></div>
+    <div class="pagina"><img src="p3.jpg"></div>
+    <div class="pagina"><img src="p4.jpg"></div>
+    <div class="pagina"><img src="p5.jpg"></div>
+</div>
+</div>
+
+</div>
+
+<!-- MENSAJE FINAL -->
+<div class="final" id="final">
+    <div>
+        Geraldine 💖<br>
+        Gracias por existir.<br>
+        Esta canción, estas fotos…<br>
+        y mi corazón son tuyos 🤍
+    </div>
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+const lineas = document.querySelectorAll(".linea");
+const paginas = document.querySelectorAll(".pagina");
+const final = document.getElementById("final");
+
+const tiemposPaginas = [0, 30, 60, 90, 120];
+let paginaActual = 0;
+
+/* LLUVIA */
+function lluvia(){
+    for(let i=0;i<30;i++){
+        const s = document.createElement("span");
+        s.innerHTML="🤍";
+        s.className="lluvia";
+        s.style.left=Math.random()*100+"vw";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),3000);
+    }
+}
+
+/* AUDIO */
+audio.addEventListener("timeupdate",()=>{
+    const t = audio.currentTime;
+
+    /* letra */
+    lineas.forEach((l,i)=>{
+        const ini=parseFloat(l.dataset.time);
+        const fin=i<lineas.length-1?parseFloat(lineas[i+1].dataset.time):audio.duration;
+        l.classList.toggle("activa",t>=ini&&t<fin);
+    });
+
+    /* paginas */
+    for(let i=tiemposPaginas.length-1;i>=0;i--){
+        if(t>=tiemposPaginas[i] && paginaActual!==i){
+            paginas.forEach(p=>p.classList.remove("activa"));
+            paginas[i].classList.add("activa");
+            paginaActual=i;
+            lluvia();
+            break;
+        }
+    }
+
+    /* final */
+    if(t>=audio.duration-2){
+        final.classList.add("mostrar");
+    }
+});
+</script>
+
+</body>
+</html>
